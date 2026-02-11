@@ -1,66 +1,46 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Header from "@/components/Header";
+import ImageSlider from '@/components/ImageSlider'
+import PostList from '@/components/PostList'
 
 export default function Home() {
+    const images = [
+    'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80',
+    'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=1920&q=80',
+    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1920&q=80',
+  ]
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+<main>
+  <Header />
+
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+      {/* Image Slider Section */}
+      <section className="w-full">
+        <ImageSlider 
+          images={images}
+          autoPlay={true}
+          interval={3000}
+          showDots={true}
+          showArrows={true}
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+      </section>
+
+      {/* Posts Section */}
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        {/* Section Header */}
+        <div className="mb-8 lg:mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
+            📰 أحدث المقالات
+          </h2>
+          <p className="text-gray-600 text-base sm:text-lg">
+            تصفح مجموعة متنوعة من المقالات المميزة
           </p>
+          <div className="w-20 h-1 bg-blue-600 mt-4 rounded-full"></div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+        {/* Posts List */}
+        <PostList />
+      </section>
     </div>
+</main>
   );
 }
